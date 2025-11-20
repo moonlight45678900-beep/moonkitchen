@@ -1,0 +1,143 @@
+:root{
+  --bg:#0b1020;
+  --card:#0f1724;
+  --muted:#a9b0c0;
+  --accent:#8be3c6; /* moonlight mint */
+  --accent-2:#6b8cff; /* secondary */
+  --glass: rgba(255,255,255,0.04);
+  --radius:16px;
+  --ease: cubic-bezier(.2,.9,.3,1);
+  --ff:sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--ff);
+  background:linear-gradient(180deg,var(--bg),#03040a);
+  color:#e6eef7;
+  -webkit-font-smoothing:antialiased;
+  line-height:1.45;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Utility */
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.row{display:flex;flex-wrap:wrap;gap:20px}
+.card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:0 10px 30px rgba(3,6,10,0.6)}
+button{cursor:pointer;border:0;padding:10px 14px;border-radius:10px;transition:all .32s var(--ease)}
+img{max-width:100%;display:block;border-radius:12px}
+a{color:inherit;text-decoration:none}
+
+/* Smooth transitions for interactive items */
+* {transition: all .25s var(--ease);}
+/* HERO SECTION */
+.hero {
+  width: 100%;
+  height: 100vh;
+  margin: 0;              /* Removes any default margin */
+  padding: 0;
+  background: url("dish\ pics.png") no-repeat center center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  position: relative;
+}
+
+/* Dark overlay for readability */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.4);
+}
+
+/* Content styling */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 20px; /* Small padding for mobile, not margin */
+}
+
+.hero h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+
+.hero-btn {
+  display: inline-block;
+  padding: 12px 25px;
+  background: #ffcc00;
+  color: #000;
+  font-weight: 600;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+/* Desktop improvements */
+@media (min-width: 768px) {
+  .hero h1 {
+    font-size: 3rem;
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+  }
+
+  .hero-btn {
+    padding: 15px 35px;
+    font-size: 1.1rem;
+  }
+}
+
+:root.light {
+  --bg:#f7f9fc;
+  --card:#ffffff;
+  --muted:#445066;
+  color:#051225;
+}
+.ft{
+  padding: 20px;
+  background-color: darkblue;
+  text-align: center;
+  font-family: 'Times New Roman', Times, serif;
+}
+/* Global Mobile Reset */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;   /* prevents sideways scrolling */
+}
+
+/* Images should scale automatically */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make sections breathe on mobile */
+section {
+  width: 100%;
+  padding: 20px 15px;
+}
+
+/* Make all text responsive */
+h1, h2, h3, p {
+  word-wrap: break-word;
+  margin: 0 0 15px 0;
+}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section class="hero">
+  <div class="hero-content">
+    <h1>Welcome to Moonlight Kitchen & Bar</h1>
+    <p>Delicious meals, cozy ambience, and unforgettable moments.</p>
+    <a href="#menu" class="hero-btn">View Menu</a>
+  </div>
+</section>
+
+    <section>
+        <p>Moonlight Kitchen & Bar is a warm and vibrant dining spot where great food, refreshing drinks, and a relaxed atmosphere come together. We serve a delicious blend of local and continental dishes, carefully prepared to satisfy every taste. Whether you're stopping by for a quick meal, hanging out with friends, or unwinding after a long day, Moonlight Kitchen & Bar offers the perfect space to relax and enjoy yourself.
+
+With our cozy ambience, friendly service, and a menu designed to bring people together, we aim to give every guest a memorable dining experience. At Moonlight Kitchen & Bar, good food meets good vibes — day or night.</p>
+    </section>
+    <!-- Put in <body> -->
+<div id="preloader" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);z-index:9999;">
+  <div style="text-align:center;">
+    <div style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-2));filter:blur(6px);opacity:.9;animation:spin 1.6s linear infinite"></div>
+    <div style="margin-top:10px;color:var(--muted);font-size:13px">Moonlight Kitchen & Bar</div>
+  </div>
+</div>
+
+<header class="card" style="position:sticky;top:16px;margin:18px;background:rgba(10,12,18,0.6);backdrop-filter: blur(6px);z-index:20;">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between">
+    <div style="display:flex;gap:12px;align-items:center">
+      <img src="dish pics.png" alt="Moonlight logo" style="height:42px">
+      <strong>Moonlight</strong>
+    </div>
+    <nav style="display:flex;gap:12px;align-items:center">
+      <a href="#menu">Menu</a>
+      <a href="#booking">Reserve</a>
+      <a href="#events">Events</a>
+      <button id="dm-toggle" aria-label="Toggle theme">🌙</button>
+    </nav>
+  </div>
+</header>
+
+<section class="container" style="padding:40px 0;">
+  <div style="display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center">
+    <div>
+      <h1 style="font-size:42px;margin:0 0 12px">Moonlight Kitchen & Bar</h1>
+      <p style="color:var(--muted);max-width:640px">Seasonal plates, crafted cocktails, and moonlit nights. Reserve a table or explore our menu.</p>
+      <div style="margin-top:18px;display:flex;gap:10px">
+        <a href="#booking" class="card" style="background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#03101a">Book a table</a>
+        <a href="#menu" class="card" style="background:transparent;border:1px solid rgba(255,255,255,0.06)">View Menu</a>
+      </div>
+    </div>
+    <div>
+      <img src="food pic 2.png" alt="Signature dish" style="border-radius:18px;box-shadow:0 30px 50px rgba(6,10,20,0.7)">
+    </div>
+  </div>
+</section>
+
+<style>
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){ .container {padding: 20px} section .grid{grid-template-columns:1fr} header nav{display:none} }
+</style>
+<section id="menu" class="container">
+  <h2>Our Menu</h2>
+  <div style="display:flex;gap:8px;margin:12px 0">
+    <button class="filter" data-cat="all">All</button>
+    <button class="filter" data-cat="mains">Mains</button>
+    <button class="filter" data-cat="drinks">Drinks</button>
+    <button class="filter" data-cat="dessert">Dessert</button>
+  </div>
+
+  <div id="menu-grid" class="row">
+    <article class="card menu-item" data-cat="mains">
+      <img src="dish pics.png" alt="">
+      <h3>Grilled Seabass</h3>
+      <p class="muted">Lemon butter, greens</p>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong>$22</strong>
+        <button class="add">+ Add</button>
+      </div>
+      <div id="menu-grid" class="row">
+    <article class="card menu-item" data-cat="mains">
+      <img src="food pic 3.png" alt="">
+      <h3>Grilled Foods</h3>
+      <p class="muted">Steaks, greens</p>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong>$25</strong>
+        <button class="add">+ Add</button>
+      </div>
+    </article>
+    <!-- repeat items, change data-cat -->
+  </div>
+</section>
+<section id="booking" class="container card" style="margin-top:20px">
+  <h3>Reserve a table</h3>
+  <form id="resForm" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <input required name="name" placeholder="Your name">
+    <input required type="tel" name="phone" placeholder="Phone">
+    <input required type="date" name="date">
+    <input required type="time" name="time">
+    <input required type="number" name="guests" min="1" max="20" placeholder="Guests">
+    <textarea name="notes" placeholder="Any requests" style="grid-column:1/3"></textarea>
+    <button type="submit" style="grid-column:1/3">Request Reservation</button>
+  </form>
+</section>
+<section class="container">
+  <h3>Signature Dishes</h3>
+  <div class="row">
+    <div class="card gallery-item" data-img="assets/img/dish1-lg.jpg"><img src="assets/img/dish1.jpg" alt=""></div>
+    <div class="card gallery-item" data-img="assets/img/dish2-lg.jpg"><img src="assets/img/dish2.jpg" alt=""></div>
+    <!-- more -->
+  </div>
+</section>
+
+<!-- lightbox -->
+<div id="lightbox" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.7);z-index:1000">
+  <img src="dish pics.png" style="max-width:92%;max-height:86%;border-radius:12px">
+</div>
+<section id="events" class="container">
+  <h3>Upcoming Events</h3>
+  <div class="row">
+    <div class="card event" data-date="2025-12-15T20:00:00">
+      <h4>Moonlight Jazz Night</h4>
+      <p class="muted">Live band + 2-for-1 cocktails</p>
+      <div class="countdown">Loading...</div>
+      <button class="rsvp">RSVP</button>
+    </div>
+    <!-- more events -->
+  </div>
+</section>
+<section class="container">
+  <h3>What customers say</h3>
+  <div id="reviews" style="overflow:hidden;position:relative">
+    <div class="reviews-track" style="display:flex;gap:12px;transition:transform .6s var(--ease)">
+      <blockquote class="card" style="min-width:320px">“Amazing food.” — Aisha</blockquote>
+      <blockquote class="card" style="min-width:320px">“Best cocktails.” — Daniel</blockquote>
+      <blockquote class="card" style="min-width:320px">“We are the Best.” — Moonlight</blockquote>
+      <blockquote class="card" style="min-width:320px">“I enjoy every meal here.” — Victor</blockquote>
+    </div>
+  </div><br><br>
+</section>
+
+
+<footer class="ft">
+  <span>&copy;</span><span>2025 All Rights Reerved Moonlight Kitchen and Bar</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
